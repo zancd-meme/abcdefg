@@ -1,0 +1,114 @@
+# 文识 Xer 产品官网设计规范 (Design System) v1.0
+
+## 1. 核心理念 (Core Philosophy)
+- **关键词**: 专业 (Professional)、科技感 (Tech-forward)、可信赖 (Trustworthy)、通透 (Airy).
+- **视觉风格**: "干净的玻璃质感" + "深邃的数据流动" + "微光科技点缀"。
+- **设计目标**: 传达将非结构化文档转化为高价值数据资产的确定性与精准度。
+
+## 2. 色彩体系 (Color Palette)
+
+### 品牌主色 (Brand Colors)
+- **Xer Violet (核心紫)**:
+  - Primary: #7C3AED (violet-600) - 用于主要按钮、图标高亮、强调文字。
+  - Dark: #6D28D9 (violet-700) - Hover 状态、深色背景强调。
+  - Light: #DDD6FE (violet-200) - 装饰性光晕、边框微光。
+  - Surface: #F5F3FF (violet-50) - 选中态背景、Tag 背景。
+
+- **Tech Blue (科技蓝)**:
+  - Accent: #3B82F6 (blue-500) - 用于辅助渐变、链接、信息图标。
+  - Gradient: 常与紫色搭配形成 `from-violet-600 to-blue-600` 渐变，用于主按钮或文字遮罩。
+  - Cyan: #06B6D4 (cyan-500) - 用于 Hero 粒子或极少数高亮强调点。
+
+### 功能色 (Functional Colors)
+- **Success (成功/T3等级)**: #10B981 (emerald-500/600) - 验证通过、高置信度、正向情绪。
+- **Warning (警告/T2等级)**: #F59E0B (amber-500/yellow-500) - 需复核、中风险、注意项。
+- **Error (错误/T0等级)**: #EF4444 (red-500) - 异常阻断、高风险、负面情绪。
+
+### 中性色 (Neutrals - Slate)
+- **Background (Light)**: 
+  - Page Base: #F9FAFB (slate-50).
+  - Hero Tint: #F9FAFF (微蓝紫倾向的白).
+  - Card Surface: #FFFFFF (white).
+- **Background (Dark)**: #0B0F19 (Deep Space) - 用于 Demo 演示区、Footer，营造沉浸感。
+- **Text (Heading)**: #0F172A (slate-900) - 强对比标题。
+- **Text (Body)**: #64748B (slate-500) / #475569 (slate-600) - 正文阅读。
+- **Text (Muted)**: #94A3B8 (slate-400) - 辅助信息。
+- **Border**: #E2E8F0 (slate-200) / #F1F5F9 (slate-100).
+
+## 3. 排版 (Typography)
+
+### 字体家族 (Font Family)
+- **UI Font**: `Inter`, `Noto Sans SC`, sans-serif.
+- **Code/Data**: `ui-monospace`, `SFMono-Regular`, `Menlo`, `Monaco`, `Consolas`, monospace.
+
+### 字号阶梯 (Type Scale)
+- **H1 (Hero Heading)**: 
+  - Desktop: 5xl (48px) ~ 7xl (72px).
+  - Mobile: 4xl (36px).
+  - Weight: Bold (700).
+  - Feature: `tracking-tight` (紧凑字间距).
+- **H2 (Section Title)**: 3xl (30px) / Bold.
+- **H3 (Card Title)**: xl (20px) / Bold.
+- **Body**: 
+  - Large: lg (18px) - Hero 描述.
+  - Base: base (16px) - 正文.
+  - Small: sm (14px) - 次要信息.
+- **Caption/Tag**: xs (12px) or [10px] / Medium or Bold / Uppercase `tracking-wider`.
+
+## 4. 组件规范 (Component Specs)
+
+### 按钮 (Buttons)
+1.  **Sci-Fi Button (科幻/主按钮)**:
+    - 用于: 核心 CTA (如"体验 ACE 引擎", "登录").
+    - 样式: 相对定位，流光边框 (`borderRun` 动画)，渐变背景或深色背景。
+    - 效果: Hover 时产生 `shadow-violet-500/30` 发光及 `scale-105`。
+2.  **Ghost/Secondary Button (次级按钮)**:
+    - 用于: 辅助操作 (如"观看演示").
+    - 样式: `bg-white/60`, `backdrop-blur-md`, `border-slate-200`.
+    - 交互: Hover 时边框变为 Brand Color，文字变色。
+
+### 卡片 (Cards)
+- **Bento/Feature Card**:
+  - 背景: White 或 `bg-white/80` (Glass).
+  - 圆角: `rounded-2xl` (16px) 或 `rounded-[20px]`.
+  - 边框: `border border-slate-100` 或 `border-slate-200`.
+  - 阴影: `shadow-[0_8px_30px_rgb(0,0,0,0.04)]` (Soft).
+  - 交互: Hover 时 `translate-y-1` (上浮), `shadow-lg`, 边框颜色加深或发光。
+
+### 标签与徽章 (Tags & Badges)
+- 样式: `rounded-full` (胶囊状) 或 `rounded-md` (方角).
+- 配色: `bg-{color}-50 text-{color}-700` (Subtle 风格，高可读性).
+- 装饰: 常带有一个同色系的 Icon (size=12/14) 或圆点 (`w-1.5 h-1.5`).
+
+## 5. 视觉特效 (Visual Effects)
+
+### 玻璃拟态 (Glassmorphism)
+- 类名: `.glass`
+- 属性: `bg-white/70`, `backdrop-blur-md`, `border-white/50`.
+- 应用场景: 顶部导航栏 (Sticky Navbar)、悬浮功能按钮、Demo 区域的遮罩层。
+
+### 光影氛围 (Atmosphere)
+- **Gradients**: 
+  - 背景光斑: `bg-violet-200/20` blur-[100px].
+  - 文字渐变: `bg-clip-text text-transparent bg-gradient-to-r`.
+- **Colored Shadow**: 关键元素使用带色阴影，如 `shadow-violet-500/20`，增加科技通透感。
+
+### 动效 (Motion)
+- **Scroll Reveal**: 
+  - 方式: `IntersectionObserver`.
+  - 效果: `fade-up` (上滑淡入), `zoom-in` (缩放进入).
+  - 曲线: `cubic-bezier(0.16, 1, 0.3, 1)` (Ease Out Expo).
+- **Micro-Interactions**: 
+  - 按钮 Hover: Scale & Glow.
+  - 卡片 Hover: Lift & Border highlight.
+- **Canvas Particles**: 
+  - Hero区: 异构粒子 (圆/方/十字) + 智能连线 + 鼠标斥力。
+  - Demo区: 粒子网络背景。
+
+## 6. 布局 (Layout)
+- **Max Width**: `max-w-7xl` (1280px) 用于主容器居中。
+- **Section Spacing**: 垂直间距统一为 `py-24` (96px) 或 `py-16` (64px)，保持呼吸感。
+- **Responsive**: 
+  - Mobile: 单列 (`grid-cols-1`).
+  - Tablet: 双列 (`md:grid-cols-2`).
+  - Desktop: 三列/四列 (`lg:grid-cols-3/4`).
